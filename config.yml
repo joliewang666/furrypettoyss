@@ -1,7 +1,7 @@
-local_backend: true
 backend:
-  name: git-gateway
-
+  name: github
+  repo: joliewang666/furrypettoyss
+  branch: main
 media_folder: "uploads"
 public_folder: "/uploads"
 
