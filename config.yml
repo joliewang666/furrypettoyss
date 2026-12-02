@@ -1,17 +1,21 @@
+local_backend: true
 backend:
-  name: local
+  name: git-gateway
+
 media_folder: "uploads"
 public_folder: "/uploads"
-media_library:
-  name: uploads
 
 collections:
   - name: "homepage"
     label: "Home Page 主页"
-    file: "homepage.json"
-    fields:
-      - { label: "标题", name: "title", widget: "string" }
-      - { label: "简介", name: "desc", widget: "text" }
+    files:
+      - label: "主页内容"
+        name: "homepage"
+        file: "homepage.json"
+        fields:
+          - { label: "标题", name: "title", widget: "string" }
+          - { label: "简介", name: "desc", widget: "text" }
+
   - name: "products"
     label: "Products 产品"
     folder: "products"
@@ -20,12 +24,17 @@ collections:
       - { label: "产品名称", name: "name", widget: "string" }
       - { label: "产品描述", name: "description", widget: "text" }
       - { label: "产品图片", name: "image", widget: "image" }
+
   - name: "faq"
     label: "FAQ 常见问题"
-    file: "faq.json"
-    fields:
-      - { label: "问题", name: "question", widget: "string" }
-      - { label: "回答", name: "answer", widget: "text" }
+    files:
+      - label: "FAQ列表"
+        name: "faq"
+        file: "faq.json"
+        fields:
+          - { label: "问题", name: "question", widget: "string" }
+          - { label: "回答", name: "answer", widget: "text" }
+
   - name: "blog"
     label: "Blog 博客"
     folder: "blog"
@@ -33,4 +42,3 @@ collections:
     fields:
       - { label: "标题", name: "title", widget: "string" }
       - { label: "正文", name: "body", widget: "markdown" }
-
