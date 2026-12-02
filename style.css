@@ -1,0 +1,376 @@
+/* ============ 基础重置 ============ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #2b2b2b;
+  line-height: 1.6;
+  background: #ffffff;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: #005eb8;
+  text-decoration: none;
+}
+
+/* ============ 顶部导航 ============ */
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2b2b2b;
+}
+
+.logo span {
+  color: #005eb8;
+}
+
+.main-nav {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.main-nav a {
+  color: #2b2b2b;
+  font-size: 15px;
+}
+
+.main-nav a:hover {
+  color: #005eb8;
+}
+
+/* ============ 首屏 ============ */
+.hero {
+  background: linear-gradient(135deg, #005eb8 0%, #0086d6 100%);
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  padding: 80px 0;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 34px;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  max-width: 720px;
+  margin: 0 auto 30px;
+  font-size: 17px;
+  opacity: 0.95;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ============ 按钮 ============ */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #ffffff;
+  color: #005eb8;
+}
+
+.btn-whatsapp {
+  background: #25D366;
+  color: #ffffff;
+}
+
+.btn-email {
+  background: #ffffff;
+  color: #005eb8;
+  border: 1px solid #ffffff;
+}
+
+.detail-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 18px;
+  background: #005eb8;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.detail-btn:hover {
+  background: #004a94;
+}
+
+/* ============ 通用区块 ============ */
+.section {
+  padding: 60px 0;
+}
+
+.section-title {
+  font-size: 26px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+/* ============ 产品卡片 ============ */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.product-card {
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  padding: 20px;
+  background: #ffffff;
+}
+
+.product-card img {
+  border-radius: 8px;
+  margin-bottom: 14px;
+  background: #f5f5f5;
+}
+
+.product-card h3 {
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #555555;
+}
+
+/* ============ 优势 ============ */
+.advantages {
+  background: #f7f9fb;
+}
+
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.advantage-item {
+  text-align: center;
+  padding: 20px;
+}
+
+.advantage-item h3 {
+  font-size: 17px;
+  margin-bottom: 8px;
+  color: #005eb8;
+}
+
+.advantage-item p {
+  font-size: 14px;
+  color: #555555;
+}
+
+/* ============ FAQ ============ */
+.faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  padding: 16px 20px;
+  background: #ffffff;
+}
+
+.faq-item summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin-top: 10px;
+  color: #555555;
+  font-size: 15px;
+}
+
+/* ============ Blog ============ */
+.blog-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.blog-item {
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 24px;
+  background: #ffffff;
+}
+
+.blog-item img {
+  border-radius: 8px;
+  margin-bottom: 16px;
+  background: #f5f5f5;
+}
+
+.blog-item h3 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.blog-date {
+  font-size: 13px;
+  color: #888888;
+  margin-bottom: 12px;
+}
+
+.blog-item p {
+  margin-bottom: 12px;
+  color: #444444;
+}
+
+/* ============ 关于 ============ */
+.about p {
+  margin-bottom: 16px;
+  max-width: 800px;
+}
+
+.about-list {
+  margin: 16px 0 0 20px;
+}
+
+.about-list li {
+  margin-bottom: 8px;
+}
+
+/* ============ CTA ============ */
+.cta {
+  background: #0f2a43;
+  color: #ffffff;
+  text-align: center;
+}
+
+.cta h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.cta p {
+  margin-bottom: 24px;
+  opacity: 0.9;
+}
+
+/* ============ 联系页 ============ */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+}
+
+.contact-form label {
+  display: block;
+  margin-top: 14px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 6px;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.contact-form button {
+  margin-top: 20px;
+}
+
+.contact-info h3 {
+  font-size: 20px;
+  margin-bottom: 18px;
+}
+
+.info-block {
+  margin-bottom: 18px;
+}
+
+.info-block h4 {
+  font-size: 14px;
+  color: #005eb8;
+  margin-bottom: 4px;
+}
+
+.info-note {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #555555;
+}
+
+/* ============ 页脚 ============ */
+.site-footer {
+  border-top: 1px solid #eeeeee;
+  padding: 24px 0;
+  text-align: center;
+  font-size: 13px;
+  color: #777777;
+}
+
+/* ============ 手机适配 ============ */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 26px;
+  }
+
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-wrap {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

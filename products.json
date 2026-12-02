@@ -1,0 +1,28 @@
+{
+  "products": [
+    {
+      "title": "Pet Travel Carrier",
+      "image": "pet-carrier.jpg",
+      "desc": "Oxford fabric with breathable mesh, airline-friendly design for cats and small dogs. Available in grey, khaki and purple.",
+      "link": "contact.html"
+    },
+    {
+      "title": "Pet Leashes & Harnesses",
+      "image": "pet-accessories.jpg",
+      "desc": "Made of premium fabric with solid hardware, safe and comfortable for daily walking and outdoor training.",
+      "link": "contact.html"
+    },
+    {
+      "title": "Pet Clothes",
+      "image": "pet-clothes.jpg",
+      "desc": "Finely crafted with careful stitching and breathable fabric, bringing a premium wearing experience for your furry friend. Custom sizes, colors and private labels are supported.",
+      "link": "contact.html"
+    },
+    {
+      "title": "Cat Sofa",
+      "image": "cat-sofa.jpg",
+      "desc": "Ultra-soft plush material creates a warm lounge for your furry companions. The stain-resistant surface wipes clean easily, keeping daily maintenance simple.",
+      "link": "contact.html"
+    }
+  ]
+}
