@@ -92,6 +92,16 @@ a {
   opacity: 0.95;
 }
 
+.hero-banner {
+  width: 100%;
+  max-width: 1100px;
+  height: auto;
+  border-radius: 12px;
+  margin: 0 auto 26px;
+  object-fit: cover;
+  display: block;
+}
+
 .hero-actions {
   display: flex;
   gap: 14px;
@@ -374,3 +384,4 @@ a {
     gap: 10px;
   }
 }
+/* （注：内容由AI生成） */
