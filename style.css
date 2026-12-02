@@ -61,12 +61,21 @@ a {
   flex-wrap: wrap;
 }
 
+/* 五个导航项字重、字号、间距完全一致，只有颜色变化 —— 保证切换页面时导航不跳动 */
 .main-nav a {
   color: #2b2b2b;
   font-size: 15px;
+  font-weight: 600;
+  padding: 2px 0;
+  white-space: nowrap;
+  transition: color 0.2s ease;
 }
 
 .main-nav a:hover {
+  color: #005eb8;
+}
+
+.main-nav a.active {
   color: #005eb8;
 }
 
@@ -137,6 +146,15 @@ a {
 .btn-whatsapp {
   background: #25D366;
   color: #ffffff;
+}
+
+.btn-outline {
+  background: #005eb8;
+  color: #ffffff;
+}
+
+.btn-outline:hover {
+  background: #004a94;
 }
 
 .btn-email {
@@ -369,6 +387,102 @@ a {
   color: #555555;
 }
 
+/* ============ About 三行图文（左图右文 / 左文右图 交替） ============ */
+.about-rows {
+  padding-bottom: 20px;
+}
+
+.about-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+  padding: 56px 0;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.about-row:last-child {
+  border-bottom: none;
+}
+
+/* 第二行：图片在右 */
+.about-row.reverse .about-row-media {
+  order: 2;
+}
+
+.about-row-media {
+  width: 100%;
+}
+
+.about-row-media img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  background: #f2f4f6;
+}
+
+/* 图片还没上传时的占位块（把 about-1.jpg / 2 / 3 传进 images 文件夹后自动消失） */
+.media-placeholder {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 2px dashed #d6dde5;
+  border-radius: 12px;
+  background: #f7f9fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #7b8794;
+  font-size: 14px;
+  padding: 20px;
+}
+
+.about-row-text h2 {
+  font-size: 24px;
+  margin-bottom: 16px;
+  color: #0f2a43;
+}
+
+.about-row-text p {
+  font-size: 15px;
+  color: #444444;
+  margin-bottom: 14px;
+}
+
+.about-row-text ul {
+  margin: 12px 0 0 20px;
+  color: #444444;
+  font-size: 15px;
+}
+
+.about-row-text li {
+  margin-bottom: 8px;
+}
+
+/* ============ 空状态（产品 / 博客暂无内容） ============ */
+.empty-state {
+  max-width: 760px;
+  margin: 0 auto;
+  border: 1px dashed #d6dde5;
+  border-radius: 12px;
+  background: #f7f9fb;
+  padding: 60px 30px;
+  text-align: center;
+  color: #5b6774;
+}
+
+.empty-state h3 {
+  font-size: 19px;
+  color: #0f2a43;
+  margin-bottom: 10px;
+}
+
+.empty-state p {
+  font-size: 15px;
+  margin-bottom: 22px;
+}
+
 /* ============ 页脚 ============ */
 .site-footer {
   border-top: 1px solid #eeeeee;
@@ -386,6 +500,20 @@ a {
 
   .contact-layout {
     grid-template-columns: 1fr;
+  }
+
+  .about-row {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    padding: 36px 0;
+  }
+
+  .about-row.reverse .about-row-media {
+    order: 0;
+  }
+
+  .about-row-text h2 {
+    font-size: 20px;
   }
 
   .nav-wrap {

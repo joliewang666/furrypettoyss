@@ -2,43 +2,40 @@ backend:
   name: github
   repo: joliewang666/furrypettoyss
   branch: main
-media_folder: "uploads"
-public_folder: "/uploads"
+media_folder: "images"
+public_folder: "images"
 
 collections:
-  - name: "homepage"
-    label: "Home Page 主页"
-    files:
-      - label: "主页内容"
-        name: "homepage"
-        file: "homepage.json"
-        fields:
-          - { label: "标题", name: "title", widget: "string" }
-          - { label: "简介", name: "desc", widget: "text" }
-
+  # 产品：直接编辑根目录 products.json，保存后 products.html 自动显示产品卡
   - name: "products"
     label: "Products 产品"
-    folder: "products"
-    create: true
-    fields:
-      - { label: "产品名称", name: "name", widget: "string" }
-      - { label: "产品描述", name: "description", widget: "text" }
-      - { label: "产品图片", name: "image", widget: "image" }
-
-  - name: "faq"
-    label: "FAQ 常见问题"
     files:
-      - label: "FAQ列表"
-        name: "faq"
-        file: "faq.json"
+      - label: "产品列表"
+        name: "products"
+        file: "products.json"
         fields:
-          - { label: "问题", name: "question", widget: "string" }
-          - { label: "回答", name: "answer", widget: "text" }
+          - label: "产品列表"
+            name: "products"
+            widget: "list"
+            fields:
+              - { label: "产品名称", name: "title", widget: "string" }
+              - { label: "产品描述", name: "desc", widget: "text" }
+              - { label: "产品图片", name: "image", widget: "image", required: false }
 
+  # 博客：直接编辑根目录 blog.json，保存后 blog.html 自动显示文章
   - name: "blog"
     label: "Blog 博客"
-    folder: "blog"
-    create: true
-    fields:
-      - { label: "标题", name: "title", widget: "string" }
-      - { label: "正文", name: "body", widget: "markdown" }
+    files:
+      - label: "文章列表"
+        name: "blog"
+        file: "blog.json"
+        fields:
+          - label: "文章列表"
+            name: "posts"
+            widget: "list"
+            fields:
+              - { label: "标题", name: "title", widget: "string" }
+              - { label: "发布日期", name: "date", widget: "datetime" }
+              - { label: "封面图", name: "cover", widget: "image", required: false }
+              - { label: "SEO 描述", name: "seo_desc", widget: "text", required: false }
+              - { label: "正文", name: "body", widget: "text" }

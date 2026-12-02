@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog | Furry Pet Toys</title>
-  <meta name="description" content="Pet product guides and sourcing notes from Furry Pet Toys Trading Ltd.">
+  <meta name="description" content="Sourcing notes and pet accessory guides from Baoding Furry Pet Toys Trading Ltd.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+  <!-- ============ 顶部导航（5 个页面完全一致，仅当前页变蓝） ============ -->
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="logo" href="index.html">Furry<span>PetToys</span></a>
       <nav class="main-nav">
         <a href="index.html">Home</a>
-        <a href="index.html#products">Products</a>
-        <a href="index.html#faq">FAQ</a>
-        <a href="blog.html">Blog</a>
-        <a href="index.html#about">About</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a class="active" href="blog.html">Blog</a>
         <a href="contact.html">Contact</a>
       </nav>
     </div>
@@ -27,6 +27,11 @@
     <div class="container">
       <h2 class="section-title">Blog</h2>
       <div id="blog-container" class="blog-list"></div>
+      <div class="empty-state" id="blog-empty">
+        <h3>No articles yet</h3>
+        <p>We are writing new guides for our updated product line. In the meantime, contact us directly for sourcing advice.</p>
+        <a class="btn btn-outline" href="contact.html">Contact Us</a>
+      </div>
     </div>
   </section>
 
@@ -37,16 +42,6 @@
   </footer>
 
 <script>
-var fallbackPosts = [
-  {
-    title: "How to Choose the Right Pet Carrier for Travel",
-    cover: "",
-    date: "2026-12-01T00:00:00.000Z",
-    seo_desc: "A quick guide to picking a safe, breathable and airline-friendly pet travel carrier.",
-    body: "When choosing a pet travel carrier, check the fabric, ventilation and size first.\n\nLook for breathable mesh panels so your pet stays cool, and a sturdy frame that holds its shape during the trip."
-  }
-];
-
 function esc(str) {
   return String(str == null ? "" : str)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
@@ -68,14 +63,22 @@ function bodyToHtml(body) {
 }
 
 function renderPosts(posts) {
-  var items = posts && posts.length ? posts : fallbackPosts;
+  var items = (posts && posts.length) ? posts : [];
   var container = document.getElementById("blog-container");
+  var empty = document.getElementById("blog-empty");
   container.innerHTML = "";
+  if (!items.length) {
+    container.style.display = "none";
+    empty.style.display = "block";
+    return;
+  }
+  empty.style.display = "none";
+  container.style.display = "block";
   items.forEach(function (post) {
     var article = document.createElement("article");
     article.className = "blog-item";
     var cover = post.cover
-      ? '<img src="' + esc(post.cover) + '" alt="' + esc(post.title) + '">'
+      ? '<img src="' + esc(post.cover) + '" alt="' + esc(post.title) + '" onerror="this.style.display=\'none\';">'
       : "";
     article.innerHTML =
       cover +
@@ -86,10 +89,16 @@ function renderPosts(posts) {
   });
 }
 
-fetch("./content/blog.json")
+/* 依次尝试 content/blog.json（CMS 目录）和根目录 blog.json，都没有内容就显示空状态 */
+fetch("content/blog.json")
   .then(function (r) { return r.json(); })
-  .then(function (d) { renderPosts(d.posts); })
-  .catch(function () { renderPosts(null); });
+  .then(function (d) { renderPosts(d.posts || d); })
+  .catch(function () {
+    return fetch("blog.json")
+      .then(function (r) { return r.json(); })
+      .then(function (d) { renderPosts(d.posts || d); })
+      .catch(function () { renderPosts([]); });
+  });
 </script>
 </body>
 </html>
