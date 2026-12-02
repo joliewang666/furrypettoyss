@@ -72,12 +72,21 @@ a {
 
 /* ============ 首屏 ============ */
 .hero {
-  background: linear-gradient(135deg, #005eb8 0%, #0086d6 100%);
+  position: relative;
+  background-image:
+    linear-gradient(rgba(15, 42, 67, 0.45), rgba(15, 42, 67, 0.45)),
+    url("images/banner-main.jpg");
   background-size: cover;
   background-position: center;
+  background-repeat: no-repeat;
   color: #ffffff;
-  padding: 80px 0;
+  padding: 110px 0;
   text-align: center;
+}
+
+.hero .container {
+  position: relative;
+  z-index: 2;
 }
 
 .hero h1 {
