@@ -19,8 +19,11 @@ collections:
             widget: "list"
             fields:
               - { label: "产品名称", name: "title", widget: "string" }
-              - { label: "产品描述", name: "desc", widget: "text" }
-              - { label: "产品图片", name: "image", widget: "image", required: false }
+              - { label: "产品卖点/描述", name: "desc", widget: "text" }
+              - { label: "主图", name: "image", widget: "image", required: false }
+              - { label: "起步价（如 From $35）", name: "price", widget: "string", required: false }
+              - { label: "角标（如 Christmas，可留空）", name: "tag", widget: "string", required: false }
+              - { label: "详情页文件（如 product-xxx.html，留空则卡片不可点）", name: "url", widget: "string", required: false }
 
   # 博客：直接编辑根目录 blog.json，保存后 blog.html 自动显示文章
   - name: "blog"

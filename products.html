@@ -56,11 +56,17 @@
   </footer>
 
 <script>
-/* 产品数据来自根目录 products.json。数组为空 => 页面保持空白（显示占位提示）。
-   以后在 products.json 里加产品对象（title / image / desc），刷新即自动生成产品卡。 */
+/* 产品数据来自根目录 products.json。数组为空 => 显示占位提示。
+   加产品：在 products.json 的 products 里加 {title, image, price, tag, desc, url}，
+   url 指向该产品的详情页（如 product-xxx.html），刷新即自动生成可点击的产品卡。 */
 function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function imgPath(src) {
+  if (!src) return "";
+  return src.indexOf("/") > -1 ? src : "images/" + src;
 }
 
 function renderProducts(list) {
@@ -76,12 +82,23 @@ function renderProducts(list) {
   empty.style.display = "none";
   grid.style.display = "grid";
   items.forEach(function (p) {
-    var img = p.image
-      ? '<img src="' + esc(p.image.indexOf("/") > -1 ? p.image : "images/" + p.image) + '" alt="' + esc(p.title) + '" onerror="this.style.display=\'none\';">'
-      : "";
-    var card = document.createElement("div");
+    var inner =
+      (p.tag ? '<span class="product-tag">' + esc(p.tag) + "</span>" : "") +
+      (p.image ? '<div class="product-thumb"><img src="' + esc(imgPath(p.image)) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\';"></div>' : "") +
+      '<div class="product-body">' +
+        "<h3>" + esc(p.title) + "</h3>" +
+        (p.price ? '<div class="product-price">' + esc(p.price) + "</div>" : "") +
+        "<p>" + esc(p.desc || p.description || "") + "</p>" +
+        (p.url || p.link ? '<span class="product-more">View details &rarr;</span>' : "") +
+      "</div>";
+
+    var card = document.createElement(p.url || p.link ? "a" : "div");
     card.className = "product-card";
-    card.innerHTML = img + "<h3>" + esc(p.title) + "</h3><p>" + esc(p.desc || p.description || "") + "</p>";
+    if (p.url || p.link) {
+      card.href = p.url || p.link;
+      card.setAttribute("aria-label", p.title);
+    }
+    card.innerHTML = inner;
     grid.appendChild(card);
   });
 }

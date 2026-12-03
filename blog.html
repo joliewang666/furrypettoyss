@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Blog | Furry Pet Toys</title>
-  <meta name="description" content="Sourcing notes and pet accessory guides from Baoding Furry Pet Toys Trading Ltd.">
+  <meta name="description" content="Pet accessory guides and sourcing notes from Baoding Furry Pet Toys Trading Ltd.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -48,6 +48,11 @@ function esc(str) {
     .replace(/"/g, "&quot;");
 }
 
+function imgPath(src) {
+  if (!src) return "";
+  return src.indexOf("/") > -1 ? src : "images/" + src;
+}
+
 function formatDate(iso) {
   if (!iso) return "";
   var d = new Date(iso);
@@ -55,18 +60,21 @@ function formatDate(iso) {
   return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
-function bodyToHtml(body) {
+function paragraphs(body) {
   return String(body == null ? "" : body)
     .split(/\n\s*\n/)
-    .map(function (p) { return "<p>" + esc(p.trim()) + "</p>"; })
-    .join("");
+    .map(function (p) { return p.trim(); })
+    .filter(function (p) { return p.length; });
 }
+
+var COLLAPSED = 2;   /* 默认显示前 2 段，其余点 Read Full Article 展开 */
 
 function renderPosts(posts) {
   var items = (posts && posts.length) ? posts : [];
   var container = document.getElementById("blog-container");
   var empty = document.getElementById("blog-empty");
   container.innerHTML = "";
+
   if (!items.length) {
     container.style.display = "none";
     empty.style.display = "block";
@@ -74,27 +82,54 @@ function renderPosts(posts) {
   }
   empty.style.display = "none";
   container.style.display = "block";
+
+  items.sort(function (a, b) { return new Date(b.date || 0) - new Date(a.date || 0); });
+
   items.forEach(function (post) {
     var article = document.createElement("article");
     article.className = "blog-item";
+
     var cover = post.cover
-      ? '<img src="' + esc(post.cover) + '" alt="' + esc(post.title) + '" onerror="this.style.display=\'none\';">'
+      ? '<div class="blog-cover"><img src="' + esc(imgPath(post.cover)) + '" alt="' + esc(post.title) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\';"></div>'
       : "";
-    article.innerHTML =
+
+    var paras = paragraphs(post.body);
+    var shown = paras.slice(0, COLLAPSED);
+    var hidden = paras.slice(COLLAPSED);
+
+    var html =
       cover +
       "<h3>" + esc(post.title) + "</h3>" +
       '<div class="blog-date">' + esc(formatDate(post.date)) + "</div>" +
-      bodyToHtml(post.body);
+      shown.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+
+    if (hidden.length) {
+      html += '<div class="blog-more">' +
+                hidden.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+              "</div>" +
+              '<button type="button" class="read-more">Read Full Article</button>';
+    }
+
+    article.innerHTML = html;
+
+    var btn = article.querySelector(".read-more");
+    if (btn) {
+      btn.addEventListener("click", function () {
+        article.querySelector(".blog-more").classList.add("open");
+        btn.style.display = "none";
+      });
+    }
+
     container.appendChild(article);
   });
 }
 
-/* 依次尝试 content/blog.json（CMS 目录）和根目录 blog.json，都没有内容就显示空状态 */
-fetch("content/blog.json")
+/* 优先读根目录 blog.json（Decap 后台写入的就是它） */
+fetch("blog.json")
   .then(function (r) { return r.json(); })
   .then(function (d) { renderPosts(d.posts || d); })
   .catch(function () {
-    return fetch("blog.json")
+    return fetch("content/blog.json")
       .then(function (r) { return r.json(); })
       .then(function (d) { renderPosts(d.posts || d); })
       .catch(function () { renderPosts([]); });

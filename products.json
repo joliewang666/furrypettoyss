@@ -1,3 +1,12 @@
 {
-  "products": []
+  "products": [
+    {
+      "title": "Christmas Pet Bow Tie Collar with Bell",
+      "image": "images/christmas-bow-tie-main.jpg",
+      "price": "From $35",
+      "tag": "Christmas",
+      "desc": "Festive red and green plaid bow with a Christmas tree ornament, snowman and a golden bell. Adjustable collar for cats and small to medium dogs — sizes S / M / L.",
+      "url": "product-christmas-bow-tie.html"
+    }
+  ]
 }
