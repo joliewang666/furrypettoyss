@@ -79,6 +79,46 @@ a {
   color: #005eb8;
 }
 
+
+/* ============ 首屏：大图 + 下方文案（图不叠字） ============ */
+.hero-media {
+  background: #f7f4ef;
+  line-height: 0;
+}
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.hero-intro {
+  background: #ffffff;
+  text-align: center;
+  padding: 54px 0 60px;
+}
+
+.hero-intro h1 {
+  font-size: 34px;
+  line-height: 1.3;
+  color: #0f2a43;
+  margin-bottom: 16px;
+}
+
+.hero-intro p {
+  max-width: 760px;
+  margin: 0 auto 30px;
+  font-size: 17px;
+  color: #4a5560;
+}
+
+.hero-intro .hero-actions {
+  justify-content: center;
+}
+
 /* ============ 首屏 ============ */
 .hero {
   position: relative;
@@ -203,11 +243,13 @@ a {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
+  align-items: stretch;
   gap: 26px;
 }
 
 .product-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   flex: 0 1 320px;
   max-width: 330px;
   border: 1px solid #eeeeee;
@@ -237,7 +279,14 @@ a.product-card:hover {
 }
 
 .product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
   padding: 18px 20px 22px;
+}
+
+.product-body p {
+  flex: 1 1 auto;
 }
 
 .product-card h3 {
@@ -886,6 +935,25 @@ a.product-card:hover {
 @media (max-width: 768px) {
   .hero h1 {
     font-size: 26px;
+  }
+
+  /* 手机端整图等比缩放，不裁掉 logo 和产品 */
+  .hero-media img {
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .hero-intro {
+    padding: 34px 0 40px;
+  }
+
+  .hero-intro h1 {
+    font-size: 24px;
+  }
+
+  .hero-intro p {
+    font-size: 15px;
   }
 
   .contact-layout {
