@@ -281,6 +281,49 @@ a.product-card:hover {
   z-index: 2;
 }
 
+
+/* 首页四宫格：4 个主打产品并排一行 */
+.product-grid.four {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.product-grid.four .product-card {
+  flex: none;
+  max-width: none;
+}
+
+.product-grid.four .product-thumb img {
+  aspect-ratio: 4 / 3;
+}
+
+.product-grid.four .product-body {
+  padding: 16px 16px 20px;
+}
+
+.product-grid.four .product-card h3 {
+  font-size: 15px;
+}
+
+.product-grid.four .product-card p {
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.section-sub {
+  max-width: 660px;
+  margin: -14px auto 34px;
+  text-align: center;
+  font-size: 15px;
+  color: #6b7683;
+}
+
+.section-more {
+  text-align: center;
+  margin-top: 36px;
+}
+
 /* ============ 优势 ============ */
 .advantages {
   background: #f7f9fb;
@@ -872,6 +915,11 @@ a.product-card:hover {
     grid-template-columns: 1fr;
     gap: 26px;
     padding: 36px 0;
+  }
+
+  .product-grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .about-row.reverse .about-row-media {
