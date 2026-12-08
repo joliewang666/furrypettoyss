@@ -60,6 +60,17 @@ function formatDate(iso) {
   return d.toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
 }
 
+/* 把正文里的网址变成可点链接（先转义、再加链接，避免 XSS） */
+function linkify(text) {
+  return text.replace(/(https?:\/\/[^\s]+|www\.[^\s]+)/g, function (u) {
+    var m = u.match(/[.,;:!?)]+$/);
+    var trail = m ? m[0] : "";
+    var core = trail ? u.slice(0, u.length - trail.length) : u;
+    var href = core.indexOf("http") === 0 ? core : "https://" + core;
+    return '<a href="' + href + '" target="_blank" rel="noopener">' + core + "</a>" + trail;
+  });
+}
+
 function paragraphs(body) {
   return String(body == null ? "" : body)
     .split(/\n\s*\n/)
@@ -101,11 +112,11 @@ function renderPosts(posts) {
       cover +
       "<h3>" + esc(post.title) + "</h3>" +
       '<div class="blog-date">' + esc(formatDate(post.date)) + "</div>" +
-      shown.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("");
+      shown.map(function (p) { return "<p>" + linkify(esc(p)) + "</p>"; }).join("");
 
     if (hidden.length) {
       html += '<div class="blog-more">' +
-                hidden.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") +
+                hidden.map(function (p) { return "<p>" + linkify(esc(p)) + "</p>"; }).join("") +
               "</div>" +
               '<button type="button" class="read-more">Read Full Article</button>';
     }
