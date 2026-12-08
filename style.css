@@ -1203,4 +1203,67 @@ a.product-card:hover {
   }
 }
 
+/* ============ FAQ 页 ============ */
+.faq-group {
+  max-width: 800px;
+  margin: 0 auto 44px;
+}
+
+.faq-group-title {
+  font-size: 20px;
+  color: #0f2a43;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #eef1f4;
+}
+
+.faq-figure {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.faq-figure img {
+  width: 100%;
+  max-width: 620px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  margin: 0 auto;
+  background: #f7f7f5;
+}
+
+.faq-figure figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #8a939c;
+}
+
+.footer-links {
+  margin-bottom: 8px;
+}
+
+.footer-links a {
+  color: #4a5560;
+  font-size: 13px;
+}
+
+.footer-links a:hover {
+  color: #005eb8;
+}
+
+.footer-links span {
+  margin: 0 8px;
+  color: #c8ced5;
+}
+
+@media (max-width: 768px) {
+  .faq-group-title {
+    font-size: 17px;
+  }
+
+  .faq-item {
+    padding: 14px 16px;
+  }
+}
+
 /* （注：内容由AI生成） */
