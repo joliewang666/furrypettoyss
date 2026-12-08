@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Products | Furry Pet Toys</title>
-  <meta name="description" content="Pet decorative accessories and pet supplies from Baoding Furry Pet Toys Trading Ltd. — bow ties, bandanas, hair clips, pet apparel. Low MOQ and OEM service.">
+  <meta name="description" content="Pet products from Baoding Furry Pet Toys Trading Ltd. — Christmas bow tie collar, pet carriers, apparel, leashes and pet loungers. Low MOQ and OEM service.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -26,21 +26,15 @@
   <section class="section">
     <div class="container">
       <h2 class="section-title">Our Products</h2>
+      <p class="section-sub">Click any product to see details, sizes and how to order.</p>
 
-      <!-- 产品网格：products.json 里有内容时这里会自动出现产品卡，没有内容时显示下面的空位提示 -->
       <div class="product-grid" id="product-grid"></div>
-
-      <div class="empty-state" id="product-empty">
-        <h3>Product catalogue coming soon</h3>
-        <p>We are finalising our new range of pet decorative accessories. Please contact us for the current catalogue, samples and pricing.</p>
-        <a class="btn btn-outline" href="contact.html">Request Catalogue</a>
-      </div>
     </div>
   </section>
 
   <section class="section cta">
     <div class="container">
-      <h2>Looking for a Specific Pet Accessory?</h2>
+      <h2>Looking for a Specific Pet Product?</h2>
       <p>Send a reference photo, target quantity and destination port &mdash; we will confirm price, MOQ and lead time.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="contact.html">Contact Us</a>
@@ -56,9 +50,43 @@
   </footer>
 
 <script>
-/* 产品数据来自根目录 products.json。数组为空 => 显示占位提示。
-   加产品：在 products.json 的 products 里加 {title, image, price, tag, desc, url}，
-   url 指向该产品的详情页（如 product-xxx.html），刷新即自动生成可点击的产品卡。 */
+/* ============================================================
+   产品列表
+   1) 下面的 PRODUCTS 数组是页面内置兜底数据 —— 即使 products.json 没上传/加载失败，
+      页面也会正常显示产品，绝不会出现空白或"索要目录"的提示。
+   2) 页面同时会读根目录 products.json：只要里面有产品，就用 json 里的覆盖显示。
+      所以以后你在 products.json 里加产品，页面照样自动更新。
+   加一个产品：在 PRODUCTS 数组（或 products.json）里追加
+   { title, image, price, tag, desc, url }
+   url 指向详情页，如 "product-xxx.html"。
+   ============================================================ */
+var PRODUCTS = [
+  {
+    "title": "Christmas Pet Bow Tie Collar with Bell",
+    "image": "images/christmas-bow-tie-main.jpg",
+    "price": "From $35",
+    "tag": "Christmas",
+    "desc": "Festive red and green plaid bow with a Christmas tree ornament, snowman and a golden bell. Adjustable collar for cats and small to medium dogs — sizes S / M / L.",
+    "url": "product-christmas-bow-tie.html"
+  },
+  {
+    "title": "Ceramic Cat Bowl with Raised Legs",
+    "image": "images/ceramic-bowl-high-leg-purple.jpg",
+    "price": "MOQ 24 pcs",
+    "tag": "Ceramic",
+    "desc": "400 ml glazed ceramic bowl standing on four paw-shaped legs. 13 cm top, 11 cm high, 9 cm base. Soft pink / dreamy purple / sky blue, mixed colours in one carton.",
+    "url": "product-ceramic-bowl-high-leg.html"
+  },
+  {
+    "title": "Shallow Round Ceramic Cat Bowl",
+    "image": "images/ceramic-bowl-round-pink.jpg",
+    "price": "MOQ 50 pcs",
+    "tag": "Ceramic",
+    "desc": "150 ml shallow ceramic dish, 13.3 cm wide and 3.3 cm deep — ideal for wet food and water. Matte black / dreamy purple / fresh green / soft pink, mixed colours accepted.",
+    "url": "product-ceramic-bowl-round.html"
+  }
+];
+
 function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -69,19 +97,10 @@ function imgPath(src) {
   return src.indexOf("/") > -1 ? src : "images/" + src;
 }
 
-function renderProducts(list) {
-  var items = (list && list.length) ? list : [];
+function renderProducts(items) {
   var grid = document.getElementById("product-grid");
-  var empty = document.getElementById("product-empty");
   grid.innerHTML = "";
-  if (!items.length) {
-    grid.style.display = "none";
-    empty.style.display = "block";
-    return;
-  }
-  empty.style.display = "none";
-  grid.style.display = "grid";
-  items.forEach(function (p) {
+  (items || []).forEach(function (p) {
     var inner =
       (p.tag ? '<span class="product-tag">' + esc(p.tag) + "</span>" : "") +
       (p.image ? '<div class="product-thumb"><img src="' + esc(imgPath(p.image)) + '" alt="' + esc(p.title) + '" loading="lazy" onerror="this.parentNode.style.display=\'none\';"></div>' : "") +
@@ -103,10 +122,18 @@ function renderProducts(list) {
   });
 }
 
-fetch("products.json")
-  .then(function (r) { return r.json(); })
-  .then(function (d) { renderProducts(d.products || d); })
-  .catch(function () { renderProducts([]); });
+/* 先渲染内置数据，页面立即可用 */
+renderProducts(PRODUCTS);
+
+/* 再尝试读 products.json，有内容就替换（优先用 json） */
+fetch("products.json", { cache: "no-store" })
+  .then(function (r) { return r.ok ? r.json() : null; })
+  .then(function (d) {
+    if (!d) return;
+    var list = d.products || d;
+    if (Array.isArray(list) && list.length) renderProducts(list);
+  })
+  .catch(function () { /* 读不到就保持内置数据，不报错、不留空白 */ });
 </script>
 </body>
 </html>
