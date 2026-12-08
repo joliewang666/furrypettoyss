@@ -344,7 +344,7 @@ a.product-card:hover {
 }
 
 .product-grid.four .product-thumb img {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1 / 1;
 }
 
 .product-grid.four .product-body {
