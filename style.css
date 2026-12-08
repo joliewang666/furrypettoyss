@@ -1267,3 +1267,50 @@ a.product-card:hover {
 }
 
 /* （注：内容由AI生成） */
+
+/* ============ 询盘成功页（thanks.html 专用，不影响既有页面） ============ */
+.thanks-page {
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+}
+
+.thanks-box {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.thanks-mark {
+  width: 64px;
+  height: 64px;
+  line-height: 64px;
+  margin: 0 auto 22px;
+  border-radius: 50%;
+  background: #e8f2fd;
+  color: #005eb8;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+.thanks-box h1 {
+  font-size: 26px;
+  line-height: 1.35;
+  color: #0f2a43;
+  margin-bottom: 16px;
+}
+
+.thanks-box p {
+  color: #4a5560;
+  line-height: 1.75;
+  margin-bottom: 12px;
+}
+
+.thanks-box .hero-actions {
+  justify-content: center;
+  margin-top: 26px;
+}
+
+@media (max-width: 768px) {
+  .thanks-box h1 { font-size: 21px; }
+}
