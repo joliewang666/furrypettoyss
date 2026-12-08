@@ -1166,4 +1166,41 @@ a.product-card:hover {
   }
 }
 
+.color-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  max-width: 860px;
+  margin: 30px auto 0;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: #ffffff;
+  border: 1px solid #e6eaee;
+  border-radius: 30px;
+  padding: 9px 18px 9px 12px;
+  font-size: 14px;
+  color: #0f2a43;
+}
+
+.chip .dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(0,0,0,0.08);
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+@media (max-width: 768px) {
+  .chip {
+    font-size: 13px;
+    padding: 8px 14px 8px 10px;
+  }
+}
+
 /* （注：内容由AI生成） */

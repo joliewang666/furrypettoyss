@@ -23,6 +23,90 @@
       "tag": "Ceramic",
       "desc": "150 ml shallow ceramic dish, 13.3 cm wide and 3.3 cm deep — ideal for wet food and water. Matte black / dreamy purple / fresh green / soft pink, mixed colours accepted.",
       "url": "product-ceramic-bowl-round.html"
+    },
+    {
+      "title": "Pet Backpack Carrier with Paw-Panel Front",
+      "image": "images/carrier-backpack-paw-panel.jpg",
+      "tag": "Backpack",
+      "desc": "32 × 28 × 27 cm, 1.3 kg. Structured backpack with a padded front panel, three base vents and embroidered front pocket. Honey yellow / stone grey / navy / forest green. Logo customization available.",
+      "url": "product-backpack-paw-panel.html"
+    },
+    {
+      "title": "Pet Backpack Carrier with Bubble Window",
+      "image": "images/carrier-backpack-bubble-window.jpg",
+      "tag": "Backpack",
+      "desc": "38 × 24 × 34 cm, 1 kg. Semi-rigid shell with a clear dome window and zip-open mesh sides. Cream with sky blue, lilac or blush trim. Logo customization available.",
+      "url": "product-backpack-bubble-window.html"
+    },
+    {
+      "title": "Soft Pet Carrier with Pull-Out Mat",
+      "image": "images/carrier-soft-pull-out-mat.jpg",
+      "tag": "Soft carrier",
+      "desc": "38 × 24 × 34 cm, 1 kg. Front panel folds flat into a mat so pets walk in unaided. Mint / lilac / sky blue / navy / blush pink. Logo customization available.",
+      "url": "product-soft-pull-out-mat.html"
+    },
+    {
+      "title": "Pet Backpack Carrier with Dual Front Pockets",
+      "image": "images/carrier-backpack-dual-pocket.jpg",
+      "tag": "Backpack",
+      "desc": "35 × 24 × 38 cm, 1 kg. Full mesh front, two snap-flap pockets and extra side vents. Dove grey / lilac / mint / orchid purple. Logo customization available.",
+      "url": "product-backpack-dual-pocket.html"
+    },
+    {
+      "title": "Pet Backpack Carrier with Clear Front Window",
+      "image": "images/carrier-backpack-clear-window.jpg",
+      "tag": "Backpack",
+      "desc": "32 × 28 × 27 cm, 1.3 kg. Structured base, clear front window and three metal-ringed base vents. Tangerine / dove grey / oat beige / denim blue. Logo customization available.",
+      "url": "product-backpack-clear-window.html"
+    },
+    {
+      "title": "Foldable Soft Pet Carrier Bag",
+      "image": "images/carrier-soft-foldable.jpg",
+      "tag": "Soft carrier",
+      "desc": "43 × 32 × 19 cm, 0.6 kg. Folds flat when empty, full-length top and side opening. Graphite grey / black / purple / sky blue / blush pink. Logo customization available.",
+      "url": "product-soft-foldable.html"
+    },
+    {
+      "title": "Pet Carrier Handbag with Mesh Panels",
+      "image": "images/carrier-handbag-mesh.jpg",
+      "tag": "Handbag",
+      "desc": "42 × 27 × 28 cm, 1 kg. Mesh on three sides, twin handles and a full top-loading zip. Black / blush pink / cobalt blue / grey / lime. Logo customization available.",
+      "url": "product-handbag-mesh.html"
+    },
+    {
+      "title": "Mini Pet Carrier Handbag",
+      "image": "images/carrier-mini-handbag.jpg",
+      "tag": "Handbag",
+      "desc": "40 × 25 × 25 cm, 0.5 kg. Hard-shell purse carrier with an arched clear window and three side vents. Ivory / tangerine / blush pink / butter yellow / black. Logo customization available.",
+      "url": "product-mini-handbag.html"
+    },
+    {
+      "title": "Transparent Bubble Trolley Carrier",
+      "image": "images/carrier-trolley-bubble.jpg",
+      "tag": "Trolley",
+      "desc": "42 × 24 × 47 cm, 2.2 kg. Clear capsule on a four-castor base with a telescopic handle. Forest green / blush pink / rose pink / tangerine. Logo customization available.",
+      "url": "product-trolley-bubble.html"
+    },
+    {
+      "title": "Bubble Trolley Carrier — Deep Frame",
+      "image": "images/carrier-trolley-bubble-green.jpg",
+      "tag": "Trolley",
+      "desc": "42 × 24 × 47 cm, 2.2 kg. Deeper reinforced frame with twin top handles and two-stage telescopic handle. Blush pink / forest green / black. Logo customization available.",
+      "url": "product-trolley-bubble-green.html"
+    },
+    {
+      "title": "Four-Wheel Pet Stroller",
+      "image": "images/carrier-stroller-four-wheel.jpg",
+      "tag": "Stroller",
+      "desc": "42 × 23 × 79 cm, 8 kg. Raised cabin, mesh viewing panel, under-seat basket and folding frame. Black / lime / tangerine / cobalt blue. Logo customization available.",
+      "url": "product-stroller-four-wheel.html"
+    },
+    {
+      "title": "Large Bubble Trolley Carrier",
+      "image": "images/carrier-trolley-bubble-large.jpg",
+      "tag": "Trolley",
+      "desc": "42 × 27 × 47 cm, 2.5 kg. Widest capsule in the range with a riveted frame and large dome. Forest green / rose pink / sky blue / crimson. Logo customization available.",
+      "url": "product-trolley-bubble-large.html"
     }
   ]
 }
