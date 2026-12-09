@@ -28,15 +28,12 @@
 
       <div class="contact-layout">
 
-        <!-- 询盘表单：提交后直接发到 joliewang455@gmail.com（FormSubmit，无需服务器） -->
-        <form class="contact-form" action="https://formsubmit.co/joliewang455@gmail.com" method="POST">
+        <!-- 询盘表单：提交后由 Formspree 转发到 joliewang455@gmail.com -->
+        <form class="contact-form" action="https://formspree.io/f/xjyrgbbl" method="POST">
 
           <!-- 表单配置，请勿删除 -->
           <input type="hidden" name="_subject" value="Website inquiry — furrypettoys.com">
-          <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="false">
           <input type="hidden" name="_next" value="https://furrypettoys.com/thanks.html">
-          <input type="hidden" name="_autoresponse" value="Thank you for contacting Furry Pet Toys. We have received your inquiry and will reply within 12 hours with pricing, lead time and packing details. For anything urgent, please message us on WhatsApp: +86 156 1161 5111. — Jolie, Baoding Furry Pet Toys Trading Ltd.">
           <label for="name">Your Name</label>
           <input type="text" id="name" name="name" placeholder="e.g. John Smith" required>
 
@@ -50,7 +47,7 @@
           <textarea id="message" name="message" rows="6" placeholder="Please describe the product you need, quantity and destination port." required></textarea>
 
           <!-- 防垃圾信息字段，请勿删除 -->
-          <input type="text" name="_honey" style="display:none">
+          <input type="text" name="_gotcha" style="display:none">
 
           <button type="submit" class="btn btn-primary">Send Inquiry</button>
         </form>
