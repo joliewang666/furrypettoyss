@@ -107,6 +107,78 @@
       "tag": "Trolley",
       "desc": "42 × 27 × 47 cm, 2.5 kg. Widest capsule in the range with a riveted frame and large dome. Forest green / rose pink / sky blue / crimson. Logo customization available.",
       "url": "product-trolley-bubble-large.html"
+    },
+    {
+      "title": "Expandable Pet Carrier Tote, Three-Way Opening",
+      "image": "images/carrier-expandable-tote-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Soft carrier",
+      "desc": "48 × 28 × 33 cm, 1.4 kg, extends to 77 cm. Four stock colours, logo customization available.",
+      "url": "product-expandable-tote.html"
+    },
+    {
+      "title": "Three-Door Pet Carrier Tote",
+      "image": "images/carrier-three-door-tote-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Soft carrier",
+      "desc": "45 × 28 × 25 cm, 1.0 kg. Three mesh doors and a removable fleece mat. Two stock colours.",
+      "url": "product-three-door-tote.html"
+    },
+    {
+      "title": "Mesh Pet Carrier Duffel, Three Sizes",
+      "image": "images/carrier-mesh-duffel-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Soft carrier",
+      "desc": "35 × 25 × 21 cm to 49 × 29 × 27 cm, three sizes. Four stock colours, logo customization available.",
+      "url": "product-mesh-duffel.html"
+    },
+    {
+      "title": "PU Sling Pet Carrier for Cats",
+      "image": "images/carrier-pu-sling-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Handbag",
+      "desc": "42 × 19 × 24 cm, 0.5 kg shoulder sling with drawcord mouth. Custom colours available.",
+      "url": "product-pu-sling.html"
+    },
+    {
+      "title": "Expandable Pet Backpack with Side Fold-Out",
+      "image": "images/carrier-expandable-backpack-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Backpack",
+      "desc": "39 × 31 × 38 cm, 1.3 kg, rear panel folds out. Four stock colours.",
+      "url": "product-expandable-backpack.html"
+    },
+    {
+      "title": "Triple-Mesh Pet Carrier Tote, Three Sizes",
+      "image": "images/carrier-triple-mesh-tote-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Soft carrier",
+      "desc": "40 × 25 × 26 cm to 50 × 32 × 33 cm, three sizes. Four stock colours.",
+      "url": "product-triple-mesh-tote.html"
+    },
+    {
+      "title": "Wide-Window Pet Carrier Tote, Three Sizes",
+      "image": "images/carrier-wide-window-tote-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Soft carrier",
+      "desc": "41 × 22 × 24 cm to 45 × 26 × 25 cm, three sizes. Four stock colours.",
+      "url": "product-wide-window-tote.html"
+    },
+    {
+      "title": "Hard-Window PU Pet Handbag",
+      "image": "images/carrier-hard-window-tote-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Handbag",
+      "desc": "50 × 30 × 23 cm, 0.8 kg. Printed PU shell with a rigid window and leather-look trim.",
+      "url": "product-hard-window-tote.html"
+    },
+    {
+      "title": "Side-Pocket Pet Carrier Tote",
+      "image": "images/carrier-side-pocket-tote-main.jpg",
+      "price": "MOQ 50 pcs",
+      "tag": "Soft carrier",
+      "desc": "40 × 23 × 32 cm, 1.0 kg. Mesh front window plus zip pockets at both ends.",
+      "url": "product-side-pocket-tote.html"
     }
   ]
 }
