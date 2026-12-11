@@ -179,6 +179,54 @@
       "tag": "Soft carrier",
       "desc": "40 × 23 × 32 cm, 1.0 kg. Mesh front window plus zip pockets at both ends.",
       "url": "product-side-pocket-tote.html"
+    },
+    {
+      "title": "Stainless Steel Cat Litter Box — White",
+      "image": "images/stainless-litter-box-white.jpg",
+      "price": "MOQ 25 pcs",
+      "tag": "Litter Box",
+      "desc": "60 × 40 × 22 cm stainless steel pan with a lift-off ABS shell, 2.3 kg. High three-side wall holds litter and spray in. 25 pcs per carton.",
+      "url": "product-stainless-litter-box-white.html"
+    },
+    {
+      "title": "Stainless Steel Cat Litter Box — Silver Grey",
+      "image": "images/stainless-litter-box-grey.jpg",
+      "price": "MOQ 25 pcs",
+      "tag": "Litter Box",
+      "desc": "Same 60 × 40 × 22 cm steel pan in silver grey, 2.3 kg. Removable top shell for a full wash. 25 pcs per carton, colours mixable.",
+      "url": "product-stainless-litter-box-grey.html"
+    },
+    {
+      "title": "TV09 Water Fountain — Diamond Window, 2.2 L",
+      "image": "images/water-fountain-tv09-diamond.jpg",
+      "price": "MOQ 18 pcs",
+      "tag": "Water Fountain",
+      "desc": "2.2 L fountain with a 304 stainless steel bowl and a diamond water-level window. 176 × 176 × 127 mm, 774 g, 18 pcs per carton.",
+      "url": "product-fountain-tv09-diamond.html"
+    },
+    {
+      "title": "TV09 Water Fountain — Strip Window, 2.2 L",
+      "image": "images/water-fountain-tv09-strip.jpg",
+      "price": "MOQ 18 pcs",
+      "tag": "Water Fountain",
+      "desc": "2.2 L stainless fountain with a vertical strip window for checking the level. 176 × 176 × 127 mm, 790 g, 18 pcs per carton.",
+      "url": "product-fountain-tv09-strip.html"
+    },
+    {
+      "title": "TV10 Water Fountain — Round Window, 3.2 L",
+      "image": "images/water-fountain-tv10-round.jpg",
+      "price": "MOQ 12 pcs",
+      "tag": "Water Fountain",
+      "desc": "3.2 L stainless fountain for multi-cat homes, round level window. 209 × 209 × 160 mm, 930 g, 12 pcs per carton.",
+      "url": "product-fountain-tv10-round.html"
+    },
+    {
+      "title": "TV10 Water Fountain — Diamond Window, 3.2 L",
+      "image": "images/water-fountain-tv10-diamond.jpg",
+      "price": "MOQ 12 pcs",
+      "tag": "Water Fountain",
+      "desc": "3.2 L stainless fountain with a diamond level window. 209 × 209 × 160 mm, 930 g, 12 pcs per carton.",
+      "url": "product-fountain-tv10-diamond.html"
     }
   ]
 }
