@@ -1,0 +1,53 @@
+Furry Pet Toys 静态站 SEO 基础审计与修复报告
+审计日期：2026-12-11
+范围：用户提供的 41 个原始文件（31 个 HTML，以及 robots、sitemap、CSS、JS、4 个 JSON 和 1 个 YAML 配置）
+方法：本地源码审查、全站标签扫描、结构化数据解析、链接与 sitemap 一致性校验；未访问线上服务器，因此不能判断真实 HTTP 状态、服务器日志、收录量和页面速度。
+
+一、总体判断
+问题主要集中在技术 SEO 与索引基础，不属于内容惩罚诊断。原站具备基础描述标签和产品内容，但 canonical 策略不统一、博客缺少独立页面、结构化数据覆盖不足，会降低抓取效率与富媒体结果理解能力。
+严重等级：P1（重要，建议上线时一并修复）。本包已修复可在静态文件层修复的问题；域名验证、平台提交、图片与表单需要人工完成。
+
+二、发现与动作
+问题 | 证据 | 影响 | 已实施动作 | 优先级
+canonical/sitemap 与实体文件不一致 | 原 canonical 与 sitemap 使用 /products，但实体文件为 products.html | 搜索引擎可能把规范地址视为另一个 URL，产生重复或跳转歧义 | 全站 canonical、sitemap、内部链接统一为 .html；提供 Netlify 301 别名配置 | P0
+产品页无结构化数据 | 24 个产品页均无 JSON-LD | 无法明确产品名称、分类、品牌、制造商和图片 | 每个产品页添加 Product + BreadcrumbList + WebPage | P1
+栏目页无 H1 | products/about/blog/contact/faq 原页 H1 为 0 | 页面主题层级不清晰 | 每页保留一个可见 H1 | P1
+博客只有列表页 | blog.json 有 11 篇文章，但没有独立文章 HTML | 每篇文章不能单独获得 URL、标题、描述和索引入口 | 生成 11 个 blog-*.html，每篇含 BlogPosting、面包屑、正文、目录、相关阅读 | P0
+博客列表依赖 JS | 原 blog.html 通过 fetch blog.json 后渲染 | 不执行 JS 的抓取器难以读取标题和链接 | 列表改为服务端静态输出，并移除会覆盖静态列表的旧渲染脚本 | P1
+产品列表依赖 JS | products.html 初始 product-grid 为空 | 列表链接不能直接出现在 HTML 源码中 | 输出 24 个静态产品卡和 ItemList，同时保留 JSON 更新机制 | P1
+社交分享标签缺失 | 原页面无 Open Graph/Twitter Card | 分享链接缺少标题、描述和图片控制 | 添加 og:title/description/url/image/type 和 Twitter Card | P2
+站点图标与 manifest 缺失 | 原站未提供 favicon/manifest | 品牌识别和移动端基础体验不足 | 生成 favicon、180/192/512 图标和 webmanifest | P2
+感谢页索引控制不足 | 原 robots 仅 Disallow /thanks，且 thanks 无 canonical | 禁止抓取不等于明确禁止索引 | thanks 添加 noindex, follow 与 self-canonical；sitemap 排除 | P1
+自定义 404 缺失 | 原文件列表无 404.html | 错误页无法引导用户返回产品/联系页 | 新增 noindex 404 页面与导航 | P2
+安全响应头模板缺失 | 无平台响应头配置 | 缺少点击劫持、MIME 嗅探等基础防护 | 提供 Netlify/Cloudflare Pages 可选 _headers 模板 | P2
+数据文件可被直接访问 | 原 robots 未限制 JSON/JS 等资源 | 工具型 URL 可能进入索引 | robots 限制查询参数、thanks、tools、docs、platform、seo 目录 | P1
+
+三、分引擎说明
+百度：
+- 优先确认 sitemap 已提交、独立文章与产品页可抓取；.html 实体文件比无法确认的重写地址更稳妥。
+- 原创与站点信任仍需持续建设；结构化数据不等同于排名保证。
+- 主动推送 API 需要站长平台 token，本包不内置任何账号凭据。
+
+Google：
+- 重点验收 canonical、结构化数据、URL 检查与 sitemap 读取。
+- Product 未添加 Offer/Review，因为原站没有完整可验证的电商报价、库存与评分数据；避免富结果作弊风险。
+- 博客独立 URL 比全部文章堆在列表页更利于主题聚合与内链。
+
+Bing：
+- 提交 sitemap 后关注 Index Explorer；产品分类、面包屑和社交分享标签均有帮助。
+- 页面内容与真实外链仍需人工建设，不提供买链接方案。
+
+Yandex：
+- 当前站点为英文 B2B，若目标市场不含俄语区，Yandex 仅作兼容性覆盖，不建议优先投入。
+- 如拓展俄语，需要独立语言版本、hreflang 与本地内容，不能只翻译元标签。
+
+四、验证结果
+详见 docs/SEO-VALIDATION.txt。
+本地结构校验目标：0 个错误；41 个可索引 HTML 与 41 个 sitemap URL 一一对应。
+图片警告来自本次上传未包含 images/ 文件，不代表线上图片不存在。
+
+五、未执行事项
+- 未测试真实域名 HTTPS、HTTP 状态码、重写规则和 Core Web Vitals。
+- 未确认百度/GSC/Bing 平台现有收录与抓取异常数据。
+- 未做关键词搜索量、竞品外链或转化率分析，因为未提供相应工具数据。
+- 未提交 sitemap 到任何平台；平台账号与验证 token 需用户本人操作。

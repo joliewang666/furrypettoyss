@@ -1,0 +1,10 @@
+Furry Pet Toys - Static SEO Validation
+Validated: 2026-12-11
+HTML pages: 43; indexable pages: 41; sitemap URLs: 41; products: 24; articles: 11
+Errors: 0; warnings: 1
+
+ERRORS
+- None
+
+WARNINGS
+- 34 unique image paths were not included in the supplied attachments; verify they exist in the deployed repository images/ folder before upload
