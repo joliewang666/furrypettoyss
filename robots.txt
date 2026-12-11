@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
 
-# Keep utility and form-redirect URLs out of the index.
+# 表单提交后的跳转页，不需要收录
 Disallow: /thanks
-Disallow: /seo/
 
 Sitemap: https://furrypettoys.com/sitemap.xml
