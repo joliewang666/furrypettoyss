@@ -1,0 +1,16 @@
+{
+  "name": "Furry Pet Toys",
+  "short_name": "Furry Pet Toys",
+  "description": "Wholesale pet carriers, bowls and pet accessories.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "lang": "en",
+  "icons": [
+    {"src": "icons/logo-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/logo-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/logo-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

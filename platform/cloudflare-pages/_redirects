@@ -1,0 +1,7 @@
+# Optional: Cloudflare Pages supports 200 rewrites, not permanent redirects.
+# Prefer .html URLs; use these only if extensionless navigation is required.
+/products /products.html 200
+/about /about.html 200
+/blog /blog.html 200
+/faq /faq.html 200
+/contact /contact.html 200
