@@ -1,9 +1,0 @@
-# Optional: deploy this file as /_redirects on Netlify.
-# Canonical URLs in this package use .html. These rules only add extensionless aliases.
-/products/ /products.html 301
-/about/ /about.html 301
-/blog/ /blog.html 301
-/faq/ /faq.html 301
-/contact/ /contact.html 301
-/product-:slug/ /product-:slug.html 301
-/blog-:slug/ /blog-:slug.html 301
