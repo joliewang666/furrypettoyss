@@ -1,12 +1,8 @@
 User-agent: *
 Allow: /
 
-# Keep utility and utility-data URLs out of the index.
-Disallow: /thanks.html
-Disallow: /tools/
-Disallow: /docs/
-Disallow: /platform/
+# Keep utility and form-redirect URLs out of the index.
+Disallow: /thanks
 Disallow: /seo/
-Disallow: /*?
 
 Sitemap: https://furrypettoys.com/sitemap.xml
